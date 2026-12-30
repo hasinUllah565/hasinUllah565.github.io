@@ -1,409 +1,738 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Hasin Ullah | DevOps Engineer | Cloud & Kubernetes</title>
+    <title>Hasin Ullah | DevOps Engineer</title>
 
-  <meta name="description" content="Hasin Ullah - DevOps Engineer focused on AWS, Kubernetes, Docker, Jenkins, GitHub Actions, Terraform and GitOps.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <meta name="description"
+          content="Hasin Ullah - DevOps Engineer focused on CI/CD, Docker, Kubernetes, Jenkins, AWS, Terraform and GitOps.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --background: #0b1120;
+            --surface: #111c30;
+            --surface-light: #17243a;
+            --primary: #38bdf8;
+            --text: #e5edf8;
+            --muted: #9aabc2;
+            --border: #263750;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            padding: 105px 0 85px;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 15px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 19px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .social-links a:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 38px;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 23px;
+            border-radius: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-icon {
+            font-size: 27px;
+            color: var(--primary);
+            margin-bottom: 17px;
+        }
+
+        .project-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tags span {
+            background: var(--surface-light);
+            color: var(--primary);
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            display: inline-block;
+            width: fit-content;
+            font-size: 11px;
+            color: #fbbf24;
+            background: #3b2d13;
+            padding: 5px 9px;
+            border-radius: 5px;
+            margin-bottom: 13px;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+            padding: 35px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 75px 0 55px;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+
+            section {
+                padding: 45px 0;
+            }
+
+            .about-content,
+            .contact-box {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-gray-900 text-white font-sans">
-
-  <!-- Header -->
-  <header class="bg-gradient-to-r from-blue-800 via-purple-700 to-indigo-800 p-8 text-center">
-
-    <h1 class="text-4xl font-bold">Hasin Ullah</h1>
-
-    <p class="text-xl mt-3 text-yellow-300">
-      DevOps Engineer | Cloud & Kubernetes Enthusiast
-    </p>
-
-    <p class="mt-3 max-w-2xl mx-auto text-gray-200">
-      Building automated CI/CD pipelines, deploying containerized applications,
-      and implementing cloud-native infrastructure using modern DevOps tools.
-    </p>
-
-    <div class="mt-4 flex flex-wrap justify-center gap-4">
-
-      <a href="mailto:hassanullah9523@gmail.com"
-         class="hover:text-yellow-400">
-        <i class="fa fa-envelope"></i>
-        hassanullah9523@gmail.com
-      </a>
-
-      <span>
-        <i class="fa fa-phone"></i> 03408118952
-      </span>
-
-    </div>
-
-    <!-- Social Links -->
-    <div class="mt-5 flex flex-wrap justify-center gap-6">
-
-      <a href="https://github.com/hasinUllah565"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="text-white hover:text-yellow-400">
-        <i class="fab fa-github text-xl"></i> GitHub
-      </a>
-
-      <a href="https://www.linkedin.com/in/hasinullah-devops/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="text-white hover:text-yellow-400">
-        <i class="fab fa-linkedin text-xl"></i> LinkedIn
-      </a>
-
-    </div>
-
-  </header>
-
-
-  <!-- About Me -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 bg-gray-800 rounded-lg shadow-lg">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-4">
-      About Me
-    </h2>
-
-    <p class="text-gray-300 leading-7">
-      I am Hasin Ullah, a DevOps Engineer focused on cloud computing,
-      automation, containerization, and Kubernetes orchestration.
-      I work on practical projects to develop my expertise in building
-      reliable CI/CD pipelines and implementing GitOps workflows.
-      <br><br>
-      My technical interests include AWS, Linux, Docker, Jenkins,
-      GitHub Actions, Kubernetes, Helm, Terraform, Argo CD,
-      Prometheus, Grafana, and DevSecOps.
-      <br><br>
-      I believe in learning through hands-on implementation,
-      troubleshooting real-world problems, and continuously improving
-      my technical skills.
-    </p>
-
-  </section>
-
-
-  <!-- Technical Skills -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 bg-gray-800 rounded-lg shadow-lg">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-6">
-      Technical Skills
-    </h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Operating Systems</h3>
-        <p>Linux, Ubuntu, Windows</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Cloud Platforms</h3>
-        <p>AWS, EC2, S3, IAM, VPC, EKS</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Containerization</h3>
-        <p>Docker, Docker Compose</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Orchestration</h3>
-        <p>Kubernetes, Minikube, Kind, Helm</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">CI/CD Automation</h3>
-        <p>Jenkins, GitHub Actions, Maven</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">GitOps</h3>
-        <p>Argo CD, Automated Sync, Self-Healing</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Infrastructure as Code</h3>
-        <p>Terraform, YAML, Kubernetes Manifests</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">DevSecOps & Security</h3>
-        <p>SonarQube, Trivy, OWASP</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Monitoring</h3>
-        <p>Prometheus, Grafana</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Version Control</h3>
-        <p>Git, GitHub</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Programming & Scripting</h3>
-        <p>Bash, Python, Java, Go (project practice)</p>
-      </div>
-
-      <div>
-        <h3 class="font-semibold text-yellow-400">Web Technologies</h3>
-        <p>Nginx, HTML, CSS</p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- Hands-on Projects -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 bg-gray-800 rounded-lg shadow-lg">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-6">
-      DevOps Projects
-    </h2>
-
-    <!-- Project 1 -->
-    <div class="mb-8">
-
-      <h3 class="font-bold text-xl text-yellow-400">
-        1. Enterprise DevSecOps CI/CD Pipeline
-      </h3>
-
-      <p class="text-gray-300 mt-2">
-        Implemented a practical CI/CD pipeline integrating application
-        building, code quality analysis, containerization and Kubernetes deployment.
-      </p>
-
-      <ul class="list-disc list-inside ml-4 mt-3 space-y-2 text-gray-300">
-
-        <li>Configured Jenkins pipelines for automated application builds.</li>
-
-        <li>Integrated Maven for Java application building.</li>
-
-        <li>Integrated SonarQube for static code quality analysis.</li>
-
-        <li>Used Docker to build and manage container images.</li>
-
-        <li>Practised Kubernetes application deployment.</li>
-
-        <li>Explored security scanning with Trivy.</li>
-
-      </ul>
-
-      <p class="mt-4">
-        <a href="https://github.com/hasinUllah565/enterprise-devsecops-cicd-pipeline"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="text-blue-400 hover:text-yellow-400 underline">
-          <i class="fab fa-github"></i> View Project on GitHub
-        </a>
-      </p>
-
-    </div>
-
-
-    <hr class="border-gray-600 my-6">
-
-
-    <!-- Project 2 -->
-    <div class="mb-8">
-
-      <h3 class="font-bold text-xl text-yellow-400">
-        2. Enterprise CI/CD GitOps Platform
-      </h3>
-
-      <p class="text-gray-300 mt-2">
-        Working on a GitOps-based deployment architecture using Jenkins,
-        Docker, Kubernetes, Helm and Argo CD.
-      </p>
-
-      <ul class="list-disc list-inside ml-4 mt-3 space-y-2 text-gray-300">
-
-        <li>Configured Jenkins for continuous integration.</li>
-
-        <li>Built and published Docker images.</li>
-
-        <li>Used Kubernetes to manage application deployments.</li>
-
-        <li>Implemented Helm-based application configuration.</li>
-
-        <li>Integrated Argo CD for GitOps-based deployment management.</li>
-
-        <li>Explored automated synchronization and self-healing.</li>
-
-        <li>Practised maintaining Git as the source of truth.</li>
-
-      </ul>
-
-      <p class="mt-4">
-        <a href="https://github.com/hasinUllah565/enterprise-cicd-gitops-platform"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="text-blue-400 hover:text-yellow-400 underline">
-          <i class="fab fa-github"></i> View Project on GitHub
-        </a>
-      </p>
-
-    </div>
-
-
-    <hr class="border-gray-600 my-6">
-
-
-    <!-- Project 3 -->
-    <div>
-
-      <h3 class="font-bold text-xl text-yellow-400">
-        3. Go Web Application on Kubernetes
-      </h3>
-
-      <p class="text-gray-300 mt-2">
-        Practising application containerization and Kubernetes deployment
-        through a Go-based web application.
-      </p>
-
-      <ul class="list-disc list-inside ml-4 mt-3 space-y-2 text-gray-300">
-
-        <li>Worked with a Go web application.</li>
-
-        <li>Created and configured Docker images.</li>
-
-        <li>Practised Kubernetes Deployments and Services.</li>
-
-        <li>Worked with Helm charts and application configuration.</li>
-
-        <li>Practised local Kubernetes deployment using Minikube.</li>
-
-      </ul>
-
-    </div>
-
-  </section>
-
-
-  <!-- Education & Certifications -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 bg-gray-800 rounded-lg shadow-lg">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-4">
-      Education & Certifications
-    </h2>
-
-    <ul class="list-disc list-inside space-y-3 text-gray-300">
-
-      <li>
-        Intermediate Education
-      </li>
-
-      <li>
-        Cloud Cyber Security Diploma — Al Nafi International College
-      </li>
-
-      <li>
-        DevOps & Cloud Training Program — EXLERAN Technologies (12/2025)
-      </li>
-
-      <li>
-        Access Learner Academy Certificate
-      </li>
-
-    </ul>
-
-  </section>
-
-
-  <!-- Portfolio Screenshots -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 bg-gray-800 rounded-lg shadow-lg">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-6">
-      Project Screenshots
-    </h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-      <div>
-        <img src="images/k8s-cluster.png"
-             alt="Kubernetes Cluster"
-             class="rounded shadow-lg w-full">
-        <p class="text-center mt-2">Kubernetes Cluster</p>
-      </div>
-
-      <div>
-        <img src="images/ci-cd-pipeline.png"
-             alt="CI/CD Pipeline"
-             class="rounded shadow-lg w-full">
-        <p class="text-center mt-2">CI/CD Pipeline</p>
-      </div>
-
-      <div>
-        <img src="images/terraform-aws.png"
-             alt="Terraform AWS Infrastructure"
-             class="rounded shadow-lg w-full">
-        <p class="text-center mt-2">Terraform & AWS</p>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- Contact -->
-  <section class="max-w-5xl mx-auto p-6 mt-8 mb-12 bg-gray-800 rounded-lg shadow-lg text-center">
-
-    <h2 class="text-2xl font-bold border-b-2 border-yellow-400 pb-2 mb-4">
-      Let's Connect
-    </h2>
-
-    <p class="text-gray-300">
-      Interested in DevOps, Cloud Computing, Kubernetes and Automation?
-      Let's connect and share knowledge.
-    </p>
-
-    <div class="mt-6 flex flex-wrap justify-center gap-6">
-
-      <a href="mailto:hassanullah9523@gmail.com"
-         class="text-blue-400 hover:text-yellow-400">
-        <i class="fas fa-envelope"></i> Email Me
-      </a>
-
-      <a href="https://github.com/hasinUllah565"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="text-blue-400 hover:text-yellow-400">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-
-      <a href="https://www.linkedin.com/in/hasinullah-devops/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="text-blue-400 hover:text-yellow-400">
-        <i class="fab fa-linkedin"></i> LinkedIn
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- Footer -->
-  <footer class="bg-gray-950 text-center p-5 text-gray-400">
-
-    <p>
-      &copy; 2026 Hasin Ullah. All Rights Reserved.
-    </p>
-
-    <p class="mt-2 text-sm">
-      DevOps Engineer | Cloud Computing | Automation | GitOps
-    </p>
-
-  </footer>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Hasin Ullah.</a>
+
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+
+                <div class="hero-tag">
+                    <i class="fa-solid fa-cloud"></i>
+                    DevOps & Cloud
+                </div>
+
+                <h1>Hi, I'm <span>Hasin Ullah</span></h1>
+
+                <h2>DevOps Engineer</h2>
+
+                <p>
+                    I work on building and improving CI/CD pipelines,
+                    containerized applications, Kubernetes deployments,
+                    and GitOps workflows. I enjoy learning through
+                    hands-on projects and solving real-world infrastructure
+                    and deployment challenges.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/hasinUllah565"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i>
+                        GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/hasinullah-devops/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-brands fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://hasinullah565.github.io/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-solid fa-globe"></i>
+                        Portfolio Website
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+
+                <h2 class="section-title">About Me</h2>
+
+                <p class="section-subtitle">
+                    My background and areas of focus
+                </p>
+
+                <div class="about-content">
+                    <p>
+                        I'm Hasin Ullah, a DevOps Engineer focused on
+                        automation, continuous integration, continuous
+                        delivery, and cloud-native technologies.
+                    </p>
+
+                    <p>
+                        My hands-on learning includes working with Jenkins,
+                        GitHub, Maven, SonarQube, Docker, Kubernetes,
+                        Helm, and Argo CD.
+                    </p>
+
+                    <p>
+                        I believe in learning by building projects,
+                        troubleshooting deployment problems, and
+                        understanding how development and operations
+                        work together.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+
+                <h2 class="section-title">Technical Skills</h2>
+
+                <p class="section-subtitle">
+                    Technologies and tools I work with and practice
+                </p>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-brands fa-jenkins"></i>
+                            CI/CD
+                        </h3>
+                        <p>
+                            Jenkins, GitHub Actions, Maven,
+                            SonarQube, CI/CD Pipeline Automation
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-brands fa-docker"></i>
+                            Containers
+                        </h3>
+                        <p>
+                            Docker, Docker Hub, Container Images,
+                            Dockerfiles
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-solid fa-dharmachakra"></i>
+                            Kubernetes
+                        </h3>
+                        <p>
+                            Kubernetes, Minikube, Kind, Helm,
+                            Deployments, Services, ConfigMaps
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-solid fa-code-branch"></i>
+                            GitOps
+                        </h3>
+                        <p>
+                            Argo CD, GitOps Workflows,
+                            Automated Synchronization
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-brands fa-aws"></i>
+                            Cloud
+                        </h3>
+                        <p>
+                            AWS Fundamentals, VPC, Subnets,
+                            Route Tables, IAM
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-solid fa-terminal"></i>
+                            Operating Systems
+                        </h3>
+                        <p>
+                            Linux, Ubuntu, Bash Scripting,
+                            Git, GitHub
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-solid fa-shield-halved"></i>
+                            DevSecOps
+                        </h3>
+                        <p>
+                            SonarQube, Trivy, Static Code Analysis,
+                            Container Security Scanning
+                        </p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>
+                            <i class="fa-solid fa-chart-line"></i>
+                            Monitoring
+                        </h3>
+                        <p>
+                            Prometheus, Grafana,
+                            Application and Infrastructure Monitoring
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+
+                <h2 class="section-title">My Projects</h2>
+
+                <p class="section-subtitle">
+                    Hands-on DevOps and CI/CD projects
+                </p>
+
+                <div class="projects-grid">
+
+                    <!-- Project 1 -->
+                    <div class="project-card">
+
+                        <div class="project-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>Enterprise DevSecOps CI/CD Pipeline</h3>
+
+                        <p>
+                            A hands-on DevSecOps pipeline project
+                            integrating continuous integration,
+                            code quality analysis, containerization,
+                            security scanning, and Kubernetes deployment.
+                        </p>
+
+                        <div class="tech-tags">
+                            <span>Jenkins</span>
+                            <span>Maven</span>
+                            <span>Docker</span>
+                            <span>SonarQube</span>
+                            <span>Trivy</span>
+                            <span>Kubernetes</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/hasinUllah565/enterprise-devsecops-cicd-pipeline"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View Repository
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card">
+
+                        <div class="project-icon">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+
+                        <span class="status">In Progress</span>
+
+                        <h3>Enterprise CI/CD GitOps Platform</h3>
+
+                        <p>
+                            A GitOps-based deployment project using
+                            Jenkins for CI, Docker for containerization,
+                            Helm for Kubernetes packaging, and Argo CD
+                            for continuous delivery and synchronization.
+                        </p>
+
+                        <div class="tech-tags">
+                            <span>Jenkins</span>
+                            <span>Docker</span>
+                            <span>Kubernetes</span>
+                            <span>Helm</span>
+                            <span>Argo CD</span>
+                            <span>GitHub</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/hasinUllah565/enterprise-cicd-gitops-platform"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View Repository
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card">
+
+                        <div class="project-icon">
+                            <i class="fa-brands fa-python"></i>
+                        </div>
+
+                        <h3>DevSecOps Python CI/CD</h3>
+
+                        <p>
+                            A Python-based CI/CD repository focused on
+                            applying DevSecOps practices and automating
+                            application build and delivery workflows.
+                        </p>
+
+                        <div class="tech-tags">
+                            <span>Python</span>
+                            <span>Jenkins</span>
+                            <span>CI/CD</span>
+                            <span>DevSecOps</span>
+                            <span>GitHub</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/hasinUllah565/devsecops-python-cicd"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View Repository
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+
+                <h2 class="section-title">Get In Touch</h2>
+
+                <p class="section-subtitle">
+                    Let's connect and discuss DevOps and cloud technologies
+                </p>
+
+                <div class="contact-box">
+
+                    <p>
+                        Feel free to connect with me through email,
+                        GitHub, or LinkedIn.
+                    </p>
+
+                    <div class="contact-details">
+
+                        <a href="mailto:hassanullah9523@gmail.com">
+                            <i class="fa-solid fa-envelope"></i>
+                            Email Me
+                        </a>
+
+                        <a href="https://github.com/hasinUllah565"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/hasinullah-devops/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Hasin Ullah. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
 
 </body>
 </html>
